@@ -8,3 +8,7 @@ Nenhum dado, credencial ou configuração do projeto original está aqui: você 
 e as suas chaves.
 
 Todo o sistema está na pasta [`sistema`](sistema/README.md), que traz o passo a passo para colocar no ar.
+
+## Licença
+
+[MIT](LICENSE).
