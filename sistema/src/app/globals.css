@@ -1,0 +1,338 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-quicksand), 'Quicksand', sans-serif;
+    background: #fbf9f7;
+    color: #1b1c1b;
+  }
+
+  /* Scrollbar personalizada */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #eab9ce;
+    border-radius: 9999px;
+  }
+
+  /* Animações personalizadas */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @keyframes mochi-bounce {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(-16px) scaleX(0.96); }
+    75% { transform: translateY(0) scaleX(1.04) scaleY(0.92); }
+  }
+
+  .animate-mochi-bounce {
+    animation: mochi-bounce 2.2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out forwards;
+  }
+
+  /* Homelab: rolagem mais larga e na cor do papel (a global é fininha e rosa) */
+  html:has(.hl-modulo)::-webkit-scrollbar,
+  .hl-modulo ::-webkit-scrollbar { width: 10px; height: 10px; }
+  html:has(.hl-modulo)::-webkit-scrollbar-thumb,
+  .hl-modulo ::-webkit-scrollbar-thumb { background: #d9d3c7; border-radius: 9999px; border: 2px solid transparent; background-clip: padding-box; }
+  html:has(.hl-modulo)::-webkit-scrollbar-thumb:hover,
+  .hl-modulo ::-webkit-scrollbar-thumb:hover { background-color: #b9b1a2; }
+  html:has(.hl-modulo) { scrollbar-color: #d9d3c7 transparent; }
+  .hl-modulo * { scrollbar-color: #d9d3c7 transparent; }
+
+  /* Homelab: carimbo (hanko) vermelhão, do desenho do Stitch */
+  .hl-hanko { border: 1.5px solid #c8553d; color: #c8553d; border-radius: 4px; letter-spacing: 0.12em; position: relative; }
+  .hl-hanko::after { content: ''; position: absolute; inset: 1px; border: 0.5px dashed rgba(200, 85, 61, 0.4); pointer-events: none; }
+
+  /* Homelab: papel pautado (cartão do gráfico do item, Stitch "washi-ruled") */
+  .hl-pautado { background-image: linear-gradient(to right, rgba(187,186,175,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(187,186,175,0.15) 1px, transparent 1px); background-size: 20px 20px; }
+
+  /* Homelab: fundo do módulo, papel washi quadriculado de caderno de engenharia (Stitch "washi-grid", tela Etapas):
+     pontos índigo bem leves a cada 24 px e linhas finas a cada 48 px. */
+  .hl-washi {
+    background-color: #f6f3ec;
+    background-image:
+      radial-gradient(rgba(44, 74, 138, 0.06) 1px, transparent 0),
+      linear-gradient(to right, rgba(217, 211, 199, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(217, 211, 199, 0.35) 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+  }
+
+  /* Estudo do Guia e Mundo Rede (nov10, desenhos do Stitch) */
+  .hl-hanko {
+    border: 2.5px solid #c8553d;
+    color: #c8553d;
+    box-shadow: inset 0 0 0 1px #c8553d, 0 0 0 1px rgba(200, 85, 61, 0.15);
+    background-color: rgba(200, 85, 61, 0.04);
+  }
+  .hl-carimbo {
+    border: 1.5px solid #c8553d;
+    color: #c8553d;
+    box-shadow: inset 0 0 0 1px rgba(200, 85, 61, 0.2);
+  }
+  .hl-ouro-texto {
+    background: linear-gradient(135deg, #f5d77f 0%, #d4af37 50%, #aa841c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hl-grade-iso {
+    background-image:
+      linear-gradient(30deg, rgba(217, 211, 199, 0.3) 1px, transparent 1px),
+      linear-gradient(150deg, rgba(217, 211, 199, 0.3) 1px, transparent 1px);
+    background-size: 32px 18.47px;
+  }
+  .hl-pacote { stroke-dasharray: 6 14; animation: hl-fluxo-pacote 2.2s linear infinite; }
+  .hl-fluxo { stroke-dasharray: 6 6; animation: hl-fluxo-linha 1.4s linear infinite; }
+  .hl-farol { animation: hl-farol 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes hl-fluxo-pacote { 0% { stroke-dashoffset: 60; } 100% { stroke-dashoffset: 0; } }
+  @keyframes hl-fluxo-linha { 0% { stroke-dashoffset: 48; } 100% { stroke-dashoffset: 0; } }
+  @keyframes hl-farol { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.18); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .hl-pacote, .hl-fluxo, .hl-farol { animation: none; } }
+
+
+  /* Utilidades */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .gummy-shadow {
+    box-shadow: 0 10px 40px rgba(122, 83, 101, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .gummy-shadow-hover {
+    box-shadow: 0 20px 60px rgba(122, 83, 101, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .bubbly-card {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .bubbly-card:hover {
+    transform: scale(1.02) translateY(-4px);
+  }
+
+  .candy-bar-container {
+    position: relative;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .candy-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s ease-in-out;
+    background: linear-gradient(90deg, currentColor 0%, #ffffff 200%);
+    position: relative;
+  }
+
+  .candy-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+  }
+
+  .squish-click:active {
+    transform: scale(0.92);
+    transition: transform 0.1s;
+  }
+
+  /* Segundo Cérebro — camadas de destilação no editor (Tiptap) */
+  .note-editor-prose mark[data-layer='1'] {
+    background: transparent;
+    font-weight: 700;
+    color: inherit;
+  }
+  .note-editor-prose mark[data-layer='2'] {
+    background: #cffafe;
+    font-weight: 700;
+    padding: 0 2px;
+    border-radius: 3px;
+    color: #0e4a52;
+  }
+  .view-camada2 .note-editor-prose {
+    color: #c9c9c9;
+  }
+  .view-camada2 .note-editor-prose mark[data-layer='2'] {
+    color: #0e4a52;
+  }
+  .note-editor-prose {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .note-editor-prose p {
+    margin-bottom: 0.75em;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Trazidas do design do Stitch pra caixinha — sombra difusa suave em vez
+     de borda seca, e efeito de "toque" nos botões (usado nas telas de
+     gestão do participante da caixinha). */
+  .kawaii-shadow {
+    box-shadow: 0 16px 36px -10px rgba(122, 83, 101, 0.08), 0 4px 12px -2px rgba(72, 99, 102, 0.04);
+  }
+  .kawaii-card-border {
+    border: 1px solid rgba(210, 194, 199, 0.35);
+  }
+  .kawaii-press:active {
+    transform: scale(0.97);
+  }
+  .gummy-shadow {
+    box-shadow: 0 20px 40px -15px rgba(122, 83, 101, 0.12), 0 0 0 1px rgba(210, 194, 199, 0.35);
+  }
+  /* Sombra mais leve, EXCLUSIVA do módulo Estudo — pedido do dono
+   * em 17/set/2026: a gummy-shadow padrão (usada em todo o app) ficava
+   * grande/pesada demais nos cards do Estudo. Criada separada pra não
+   * afetar nenhum outro módulo que usa gummy-shadow. */
+  .estudo-shadow {
+    box-shadow: 0 4px 16px -4px rgba(122, 83, 101, 0.10), 0 0 0 1px rgba(210, 194, 199, 0.25);
+  }
+  /* Nova, do mockup do Stitch pra tela de cargo — pedido do dono
+   * em 17/set/2026. Classe nova, não sobrescreve nada existente. */
+  .tactile-bounce {
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  }
+  .tactile-bounce:hover {
+    transform: translateY(-2px);
+  }
+  .tactile-bounce:active {
+    transform: scale(0.96);
+  }
+  .kawaii-glow {
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.8), 0 6px 16px -2px rgba(122, 83, 101, 0.22);
+  }
+}
+
+/* Utilitários que vêm no código das telas do Stitch (13/nov/2026). */
+.candy-highlight {
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+}
+/* Stitch "Para onde vai o dinheiro" (13/nov/2026) */
+.candy-gloss {
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+.gummy-card {
+  box-shadow: 0 10px 32px rgba(122, 83, 101, 0.07), 0 2px 8px rgba(122, 83, 101, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Família no computador (nov/2026): as telas do Stitch são de celular
+   (coluna de 480px). A partir de 1024px o conteúdo abre em duas colunas
+   que se encaixam (como um mural), sem mudar nada no celular. */
+@media (min-width: 1024px) {
+  .grade-familia {
+    display: block !important;
+    column-count: 2;
+    column-gap: 24px;
+  }
+  .grade-familia > * {
+    break-inside: avoid;
+    margin-top: 0 !important;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+  .grade-familia > .largura-toda {
+    column-span: all;
+  }
+}
+
+/* No computador (mouse) não dá pra "arrastar" faixas de chips que rolam
+   para o lado, então elas quebram em várias linhas (pedido do dono,
+   13/nov/2026 — filtros de Lançamentos cortados no desktop). */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .overflow-x-auto.no-scrollbar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+/* Garimpo v2 (nov16): peças do DESIGN.md "Garimpo Prospector Radar" do Stitch. */
+/* Selo lapidado: hexágono de 40 px com o ícone da área. */
+.gar-hexagono { clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
+/* Curvas de nível bem leves, só no cabeçalho. */
+.gar-topo {
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(107, 79, 184, 0.04) 0%, transparent 60%),
+    repeating-radial-gradient(circle at 0% 100%, transparent 0, transparent 18px, rgba(122, 117, 131, 0.05) 19px, transparent 20px);
+}
+/* Sombra de amostra: baixa, quente, sem sombra pesada. */
+.gar-sombra-amostra { box-shadow: 0 4px 20px -2px rgba(74, 44, 130, 0.06), 0 2px 6px -1px rgba(31, 29, 26, 0.04); }
+
+/* Garimpo v2 (nov17): Bricolage Grotesque em todo o módulo Garimpo (só dentro de .gar-modulo — Fichário,
+   Homelab e as páginas públicas que também usam font-gar continuam como estão). Campos herdam pelo reset
+   do Tailwind. Rótulos e códigos seguem em JetBrains Mono (.font-gar-codigo). */
+.gar-modulo, .gar-modulo .font-gar {
+  font-family: var(--font-gar-titulo), 'Bricolage Grotesque', system-ui, sans-serif;
+}
+.gar-modulo h1, .gar-modulo h2, .gar-modulo h3 {
+  font-family: var(--font-gar-titulo), 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}

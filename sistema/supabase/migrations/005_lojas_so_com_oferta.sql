@@ -1,0 +1,8 @@
+-- 005 (02/12/2026) — Ajuste após o primeiro teste real da coleta.
+-- O teste cadastrou como "loja nova" 15 vendedores do Google Shopping que NÃO tinham oferta do modelo exato
+-- (ex.: Desertcart.ae). Agora:
+-- - hl_lojas_registrar só cria loja nova (avaliar) se ela trouxe ao menos uma oferta aproveitada; loja já cadastrada
+--   continua somando o que trouxe.
+-- - hl_coleta_status conta para avaliar só loja com oferta aproveitada (ou da lista inicial que ainda não apareceu).
+-- As 15 linhas do teste ficaram no banco (nada é apagado sem confirmação), escondidas da tela.
+-- (SQL aplicado direto no banco em 02/12; o texto da função está em pg_get_functiondef('public.hl_lojas_registrar').)
